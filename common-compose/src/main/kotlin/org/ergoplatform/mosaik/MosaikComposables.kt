@@ -39,13 +39,10 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 import org.ergoplatform.mosaik.MosaikStyleConfig.defaultLabelColor
-import org.ergoplatform.mosaik.MosaikStyleConfig.primaryButtonTextColor
-import org.ergoplatform.mosaik.MosaikStyleConfig.primaryLabelColor
 import org.ergoplatform.mosaik.MosaikStyleConfig.secondaryButtonColor
 import org.ergoplatform.mosaik.MosaikStyleConfig.secondaryButtonTextColor
 import org.ergoplatform.mosaik.MosaikStyleConfig.secondaryLabelColor
 import org.ergoplatform.mosaik.MosaikStyleConfig.textButtonColorDisabled
-import org.ergoplatform.mosaik.MosaikStyleConfig.textButtonTextColor
 import org.ergoplatform.mosaik.MosaikStyleConfig.textFieldBackgroundColor
 import org.ergoplatform.mosaik.model.MosaikManifest
 import org.ergoplatform.mosaik.model.ui.*
@@ -255,7 +252,7 @@ fun MosaikInputButton(treeElement: TreeElement, modifier: Modifier) {
             IconType.WALLET.getImageVector(),
             null,
             modifier.size(48.dp),
-            tint = foregroundColor(
+            tint = themedForegroundColor(
                 if (!element.isEnabled) ForegroundColor.SECONDARY
                 else if (element.style == StyleableInputButton.InputButtonStyle.ICON_PRIMARY) ForegroundColor.PRIMARY
                 else ForegroundColor.DEFAULT
@@ -348,7 +345,7 @@ fun MosaikIcon(treeElement: TreeElement, modifier: Modifier) {
                 Icon.Size.MEDIUM -> 48.dp
                 Icon.Size.LARGE -> 96.dp
             }
-        ), tint = foregroundColor(element.tintColor)
+        ), tint = themedForegroundColor(element.tintColor)
     )
 }
 
@@ -743,7 +740,7 @@ private fun MosaikTokenLabel(
             textAlign = TextAlign.Center,
             overflow = TextOverflow.Ellipsis,
             style = labelStyle(element.style),
-            color = foregroundColor(element.textColor)
+            color = themedForegroundColor(element.textColor)
         )
 
     }
@@ -789,7 +786,7 @@ private fun MosaikLabel(
                 newModifier,
                 textAlign = element.textAlignment.toTextAlign(),
                 style = labelStyle(element.style),
-                color = foregroundColor(element.textColor)
+                color = themedForegroundColor(element.textColor)
             )
         else {
             // TODO truncationType Start https://stackoverflow.com/a/69084973/7487013
@@ -807,7 +804,7 @@ private fun MosaikLabel(
                 textAlign = element.textAlignment.toTextAlign(),
                 overflow = TextOverflow.Ellipsis,
                 style = labelStyle(element.style),
-                color = foregroundColor(element.textColor)
+                color = themedForegroundColor(element.textColor)
             )
         }
     }
@@ -840,7 +837,7 @@ fun MosaikCard(modifier: Modifier, treeElement: TreeElement) {
         }
     } else {
         // a banner: flat, with a light shade of the tint color and an outline
-        val tintColor = foregroundColor(tint)
+        val tintColor = themedForegroundColor(tint, surface = true)
         Card(
             modifier,
             elevation = 0.dp,
@@ -1017,9 +1014,17 @@ var labelStyle: (LabelStyle) -> TextStyle = { labelStyle ->
     }
 }
 
+@Composable
+private fun themedForegroundColor(color: ForegroundColor, surface: Boolean = false): Color {
+    val accent = LocalMosaikAccent.current
+    return if (color == ForegroundColor.PRIMARY && accent != null)
+        (if (surface) accent.primary else accent.emphasis)
+    else foregroundColor(color)
+}
+
 var foregroundColor: (ForegroundColor) -> Color = { color ->
     when (color) {
-        ForegroundColor.PRIMARY -> primaryLabelColor
+        ForegroundColor.PRIMARY -> MosaikStyleConfig.primaryLabelColor
         ForegroundColor.DEFAULT -> defaultLabelColor
         ForegroundColor.SECONDARY -> secondaryLabelColor
         ForegroundColor.SUCCESS -> MosaikStyleConfig.successLabelColor
