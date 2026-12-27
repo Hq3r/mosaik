@@ -587,7 +587,8 @@ fun MosaikTextField(
                     errorLabelColor = primaryLabelColor,
                     errorLeadingIconColor = primaryLabelColor,
                     errorTrailingIconColor = primaryLabelColor,
-                    backgroundColor = textFieldBackgroundColor,
+                    backgroundColor = if (LocalFieldSurface.current) Color.Transparent
+                        else textFieldBackgroundColor,
                 )
             )
         }
@@ -805,10 +806,24 @@ private fun MosaikLabel(
     }
 }
 
+private val LocalFieldSurface = compositionLocalOf { false }
+
 @Composable
 fun MosaikCard(modifier: Modifier, treeElement: TreeElement) {
-    val tint = (treeElement.element as Card).tint
-    if (tint == ForegroundColor.DEFAULT) {
+    val element = treeElement.element as Card
+    val tint = element.tint
+    if (element.isFieldSurface) {
+        Card(
+            modifier,
+            elevation = 0.dp,
+            shape = RoundedCornerShape(MosaikStyleConfig.cardShapeRadius),
+            backgroundColor = textFieldBackgroundColor,
+        ) {
+            CompositionLocalProvider(LocalFieldSurface provides true) {
+                MosaikBox(Modifier, treeElement)
+            }
+        }
+    } else if (tint == ForegroundColor.DEFAULT) {
         Card(
             modifier,
             elevation = 4.dp,

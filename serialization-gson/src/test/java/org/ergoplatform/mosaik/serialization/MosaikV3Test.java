@@ -49,6 +49,7 @@ public class MosaikV3Test extends TestCase {
 
         Card card = new Card();
         card.setTint(ForegroundColor.WARNING);
+        card.setFieldSurface(true);
         card.addChild(new Box());
         column.addChild(card);
 
@@ -110,6 +111,7 @@ public class MosaikV3Test extends TestCase {
                 + "]}}";
         Column column = (Column) new org.ergoplatform.mosaik.serialization.MosaikSerializer().viewContentFromJson(json).getView();
         Assert.assertEquals(ForegroundColor.DEFAULT, ((Card) column.getChildren().get(0)).getTint());
+        Assert.assertFalse(((Card) column.getChildren().get(0)).isFieldSurface());
         DropDownList list = (DropDownList) column.getChildren().get(1);
         Assert.assertEquals(DropDownList.Style.DROPDOWN, list.getStyle());
         Assert.assertFalse(list.opensChooser());

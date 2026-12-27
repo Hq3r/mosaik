@@ -200,6 +200,10 @@ public class ViewElementSerializer extends StdSerializer<ViewElement> {
                 && ((Card) value).getTint() == ForegroundColor.DEFAULT) {
             return null;
         }
+        if (value instanceof Card && propertyName.equals("fieldSurface")
+                && !((Card) value).isFieldSurface()) {
+            return null;
+        }
         if (value instanceof LazyLoadBox && propertyName.equals("loadDelay")
                 && ((LazyLoadBox) value).getLoadDelay() == 0) {
             return null;
