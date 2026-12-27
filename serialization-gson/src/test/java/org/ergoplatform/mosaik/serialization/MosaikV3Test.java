@@ -9,6 +9,7 @@ import org.ergoplatform.mosaik.model.ui.Icon;
 import org.ergoplatform.mosaik.model.ui.IconType;
 import org.ergoplatform.mosaik.model.ui.LazyLoadBox;
 import org.ergoplatform.mosaik.model.ui.input.DropDownList;
+import org.ergoplatform.mosaik.model.ui.input.ErgoAddressChooseButton;
 import org.ergoplatform.mosaik.model.ui.layout.Box;
 import org.ergoplatform.mosaik.model.ui.layout.Card;
 import org.ergoplatform.mosaik.model.ui.layout.Column;
@@ -75,6 +76,11 @@ public class MosaikV3Test extends TestCase {
         lazyLoadBox.setRequestUrl("status");
         lazyLoadBox.setLoadDelay(10);
         column.addChild(lazyLoadBox);
+
+        ErgoAddressChooseButton toolbarWallet = new ErgoAddressChooseButton();
+        toolbarWallet.setId("toolbarWallet");
+        toolbarWallet.setShowInToolbar(true);
+        column.addChild(toolbarWallet);
 
         return column;
     }

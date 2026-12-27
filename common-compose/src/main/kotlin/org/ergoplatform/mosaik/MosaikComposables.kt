@@ -119,10 +119,17 @@ fun MosaikViewTree(viewTree: ViewTree, modifier: Modifier = Modifier) {
     }
 }
 
+/** ID of the address chooser that the host renders in its own toolbar. */
+val LocalMosaikToolbarAddressId = compositionLocalOf<String?> { null }
+
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun MosaikTreeElement(treeElement: TreeElement, modifier: Modifier = Modifier) {
     val element = treeElement.element
+    val toolbarAddressId = LocalMosaikToolbarAddressId.current
+    if (element is ErgoAddressChooseButton && element.isShowInToolbar &&
+        toolbarAddressId != null && treeElement.id == toolbarAddressId
+    ) return
 
     val newModifier = if (element is LayoutElement) {
         modifier.padding(element.padding.toCompose())
